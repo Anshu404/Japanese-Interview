@@ -1,33 +1,14 @@
-Here’s your updated `README.md` text, now **highlighting how the project helps your Japanese learning and interview preparation**.  
-You can copy and use this directly — I’ve added a new section and brief bullet points to connect your practical goals with the project’s features.
-
-***
-
-```markdown
-# AISecUncensored  
+# EnglishToJapaneseCoach 
 **An Open Source Uncensored LLM Chatbot Interface**  
 *By Anshu Kumar Mandal*
-
-
-
-
-
 
 ---
 
 ## 🎥 Demo Video
 
-[![Watch the Demo on YouTube](https://img.youtube.com/vi/oHJT6yhOwz8/0.jpg)](https://youtu.be/oHJT6yhOwz8)
+[![Watch the Demo on YouTube](https://img.youtube.com/vi/oHJT6yhOwz8/0.jpg)](https://youtu.be/oHJT6yhOwz8)  
 
 [Watch "English to Japanese Chatbot" on YouTube](https://youtu.be/oHJT6yhOwz8)
-
----
-
-
-
-
-
-
 
 ---
 
@@ -40,7 +21,7 @@ AISecUncensored is a powerful, open-source chat interface designed and developed
 ## How This Project Helps My Japanese Learning & Interview Preparation
 
 - The chatbot serves as a **virtual Japanese language teacher**, enabling daily practice of interview-specific conversation and etiquette.
-- It provides **quick answers, key phrases, and self-introduction examples** for job interviews in Japan.
+- It provides **quick answers, key phrases, and self-introduction examples** for job interviews in Japan, such as [translate:自己紹介 (じこしょうかい)] and [translate:敬語 (けいご)].
 - The platform’s LLM integration helps me **improve pronunciation, understand polite forms, and pick up cultural tips** relevant for Japanese professional settings.
 - Being open-source and hackable, I can **tailor prompts and response formats for Japanese learning** (greetings, role-play, and translation practice).
 - The project supports **consistent practice and preparation for real-world interviews**, making me more confident and fluent.
@@ -65,8 +46,8 @@ This project was built as part of hands-on learning through the following certif
 
 ## Technology Stack
 
-- **Frontend:** HTML, CSS, JavaScript
-- **Backend:** FastAPI (Python)
+- **Frontend:** HTML, CSS, JavaScript  
+- **Backend:** FastAPI (Python)  
 - **AI Model:** Ollama API Server REST (choose from Ollama Models Store)
 
 ---
@@ -84,52 +65,3 @@ This project was built as part of hands-on learning through the following certif
 
 ## Installation & Setup
 
-```
-git clone https://github.com/l33tm3/AISecUncensored.git
-cd AISecUncensored
-pip install fastapi uvicorn
-uvicorn main:app --reload
-```
-_Ensure Ollama server is installed — see [https://ollama.com/](https://ollama.com/) for setup._
-
----
-
-## Usage
-
-- Start your FastAPI server.
-- Open `http://127.0.0.1:8000` in a browser.
-- Chat with uncensored open-source LLMs and practice Japanese for interviews.
-
----
-
-## Customization
-
-- Edit `static/styles.css` for visual tweaks.
-- Modify `static/scripts.js` for frontend chat logic.
-
----
-
-## Deployment
-
-- Containerize with Docker or deploy to Heroku/cloud platforms.
-
----
-
-## Contributing
-
-Pull requests and suggestions are welcome!  
-Open issues to discuss changes or report bugs.
-
----
-
-## License
-
-MIT License — see LICENSE file for details.
-
----
-
-**Special thanks to IBM Skills Network, CognitiveClass.ai, and Joseph Santarcangelo, PhD (Data Science and AI, IBM) for certification support and foundational knowledge.**  
-_Project by Anshu Kumar Mandal (Data Science & Engineering, IIT Mandi)_
-```
-
-***
