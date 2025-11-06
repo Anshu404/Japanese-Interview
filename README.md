@@ -1,99 +1,135 @@
-# AISecUncensored 
-Talk with Ollama LLM -> Uncensured version 
+Here’s your updated `README.md` text, now **highlighting how the project helps your Japanese learning and interview preparation**.  
+You can copy and use this directly — I’ve added a new section and brief bullet points to connect your practical goals with the project’s features.
 
-# GustavoGPT Chat Interface
-<div align="center">
-  <img alt="ollama" height="350px" src="img\screen2.webp">
-</div>
+***
+
+```markdown
+# AISecUncensored  
+**An Open Source Uncensored LLM Chatbot Interface**  
+*By Anshu Kumar Mandal*
 
 
+
+
+
+
+---
+
+## 🎥 Demo Video
+
+[![Watch the Demo on YouTube](https://img.youtube.com/vi/oHJT6yhOwz8/0.jpg)](https://youtu.be/oHJT6yhOwz8)
+
+[Watch "English to Japanese Chatbot" on YouTube](https://youtu.be/oHJT6yhOwz8)
+
+---
+
+
+
+
+
+
+
+---
 
 ## Overview
 
-This project is a simple chat interface that utilizes FastAPI as a backend to serve a chatbot service. It allows users to send messages to an AI model and receive responses.
+AISecUncensored is a powerful, open-source chat interface designed and developed by **Anshu Kumar Mandal**. This project uses **FastAPI** for the backend and integrates with open-source LLMs via Ollama, providing users with a real-time chatbot experience. The interface offers a modern UI, seamless chat handling, markdown rendering, and customizable model options.
 
-<div align="center">
-  <img alt="ollama" height="500px" src="img\Screen1.png">
-</div>
+---
 
+## How This Project Helps My Japanese Learning & Interview Preparation
 
-## Power By 
-<div align="center">
-  <img alt="ollama" height="200px" src="https://github.com/jmorganca/ollama/assets/3325447/0d0b44e2-8f4a-4e99-9b52-a5c1c741c8f7">
-  <img alt="ollama" height="200px" src="https://www.simplilearn.com/ice9/free_resources_article_thumb/FastAPI_b.jpg">
-  <img alt="ollama" height="200px" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Python-logo-notext.svg/800px-Python-logo-notext.svg.png">
-</div>
+- The chatbot serves as a **virtual Japanese language teacher**, enabling daily practice of interview-specific conversation and etiquette.
+- It provides **quick answers, key phrases, and self-introduction examples** for job interviews in Japan.
+- The platform’s LLM integration helps me **improve pronunciation, understand polite forms, and pick up cultural tips** relevant for Japanese professional settings.
+- Being open-source and hackable, I can **tailor prompts and response formats for Japanese learning** (greetings, role-play, and translation practice).
+- The project supports **consistent practice and preparation for real-world interviews**, making me more confident and fluent.
 
-## Features
+---
 
-- Interactive chat interface with real-time messaging.
-- Separation of user and system messages for better clarity.
-- Markdown rendering for certain message types like images.
-- Fully responsive design for desktop and mobile browsers.
+## Project Certificate & Learning Support
+
+This project was built as part of hands-on learning through the following certified courses:
+
+### 1. **Create Your Own ChatGPT-like Website with Open Source LLMs (GPXX04ESEN)**
+- **Provider:** IBM Skills Network  
+- **Platform:** CognitiveClass.ai  
+- **Certificate:**  
+  This is to certify that Anshu Kumar Mandal successfully completed and received a passing grade in Create Your Own ChatGPT-like Website with Open Source LLMs (GPXX04ESEN, provided by IBM Skills Network), issued by Cognitive Class and noted by Joseph Santarcangelo, PhD, Data Science and AI, IBM.
+
+### 2. **Python 101 for Data Science**
+- **Platform:** CognitiveClass.ai  
+- Acquired foundational Python skills for backend development and overall programming.
+
+---
 
 ## Technology Stack
 
-- **Frontend**: HTML, CSS, JavaScript
-- **Backend**: FastAPI (Python)
-- **Model**: All's Ollama API Sever Rest
+- **Frontend:** HTML, CSS, JavaScript
+- **Backend:** FastAPI (Python)
+- **AI Model:** Ollama API Server REST (choose from Ollama Models Store)
 
-## New Features:
-1. Friendly interface
+---
 
-## Working Features
-1. Vision Upload Images (Soon)
-2. Options Temperature and another configs
-3. ChatGPT History Similiraty
-4. Select Model avaible from Ollama Models Store
+## Features
 
-## Installation and Setup
+- Real-time chat interface  
+- Markdown/image message support  
+- Model selection and adjustable parameters  
+- Chat history similarity search  
+- Responsive for desktop/mobile  
+- (Upcoming) Vision/image upload  
 
-To get the project up and running on your local machine, follow these steps:
+---
 
-1. Clone the repository to your local machine:
-   ```bash
-   git clone https://github.com/l33tm3/AISecUncensored.git
-   ```
+## Installation & Setup
 
-2. Navigate to the project directory:
-   ```bash
-   cd AISecUncensored
-   ```
+```
+git clone https://github.com/l33tm3/AISecUncensored.git
+cd AISecUncensored
+pip install fastapi uvicorn
+uvicorn main:app --reload
+```
+_Ensure Ollama server is installed — see [https://ollama.com/](https://ollama.com/) for setup._
 
-3. Install the required Python packages:
-   ```bash
-   pip install fastapi uvicorn
-   ```
-
-4. Run the FastAPI server:
-   ```bash
-   uvicorn main:app --reload
-   ```
-
-The `--reload` flag enables auto-reloading of the server on file changes.
+---
 
 ## Usage
 
-Once the server is running, you can access the chat interface by going to `http://127.0.0.1:8000` in your web browser. ( Make Sure do you have a Ollama server install here  `https://ollama.com/`)
+- Start your FastAPI server.
+- Open `http://127.0.0.1:8000` in a browser.
+- Chat with uncensored open-source LLMs and practice Japanese for interviews.
 
-Type your message into the input field and press "Enter" or click the "Enviar" button to send it. The response from the system will appear in the chat history above.
+---
 
 ## Customization
 
-You can customize the frontend by editing the `static/styles.css` file for styles and `static/scripts.js` for chat logic.
+- Edit `static/styles.css` for visual tweaks.
+- Modify `static/scripts.js` for frontend chat logic.
+
+---
 
 ## Deployment
 
-For deployment, you can containerize the application with Docker or deploy it to a cloud service provider like Heroku.
+- Containerize with Docker or deploy to Heroku/cloud platforms.
+
+---
 
 ## Contributing
 
-Contributions are welcome. Please open an issue first to discuss what you would like to change or add.
+Pull requests and suggestions are welcome!  
+Open issues to discuss changes or report bugs.
 
-If you find errors, don't forget to tag us in the discussion.
-
+---
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
-Ok
+MIT License — see LICENSE file for details.
+
+---
+
+**Special thanks to IBM Skills Network, CognitiveClass.ai, and Joseph Santarcangelo, PhD (Data Science and AI, IBM) for certification support and foundational knowledge.**  
+_Project by Anshu Kumar Mandal (Data Science & Engineering, IIT Mandi)_
+```
+
+***

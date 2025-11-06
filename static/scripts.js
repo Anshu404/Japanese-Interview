@@ -1,23 +1,23 @@
-// Asegúrate de que este código se ejecute una vez que el DOM esté completamente cargado
+// Make sure this code runs once the DOM is fully loaded
 document.addEventListener('DOMContentLoaded', function() {
-    // Agregar eventListener al campo de entrada para detectar la tecla Enter
+    // Add event listener to the input field to detect the Enter key
     const userInputElem = document.getElementById('userInput');
     userInputElem.addEventListener('keypress', handleKeypress);
 
-    // Función para manejar la tecla Enter
+    // Handle pressing Enter key
     function handleKeypress(event) {
         if (event.key === 'Enter') {
             sendMessage();
         }
     }
 
-    // Función para enviar mensajes
+    // Function to send messages
     async function sendMessage() {
-        const sanitizedInput = userInputElem.value.replace(/[\u007F-\uFFFF]/g, ''); // Eliminar caracteres no válidos
-        if (sanitizedInput.trim() === '') return; // No enviar mensajes vacíos
+        const sanitizedInput = userInputElem.value.replace(/[\u007F-\uFFFF]/g, ''); // Remove invalid characters
+        if (sanitizedInput.trim() === '') return; // Don't send empty messages
 
         displayMessage(sanitizedInput, 'user');
-        userInputElem.value = ''; // Limpiar el campo de entrada
+        userInputElem.value = ''; // Clear the input field
 
         try {
             const response = await fetch('http://localhost:11434/api/chat', {
@@ -26,36 +26,32 @@ document.addEventListener('DOMContentLoaded', function() {
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
-                    "model": "wizardlm-uncensored",
+                    "model": "llama2", // Make sure the model name matches what you are running with ollama
                     "messages": [
                         {
                             "role": "user",
-                            "content": sanitizedInput // Usar el contenido sanitizado
-                           
+                            "content": sanitizedInput
                         }
                     ],
-                    "options": {
-                        "seed": 101,
-                        "temperature": 0
-                    },
-                    "stream": false // Indicar que no deseas una respuesta en streaming
+                    "stream": false
                 })
             });
-            
+
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
 
             const responseData = await response.json();
-            const assistantMessage = responseData.message.content;
-            displayMessage(assistantMessage, 'system'); // Mostrar el mensaje del asistente
+            // Ollama response format: .message.content (new), .response (old)
+            const assistantMessage = responseData.message?.content || responseData.response;
+            displayMessage(assistantMessage, 'system');
         } catch (error) {
-            console.error('Error al enviar la solicitud:', error);
-            displayMessage(`Error: ${error.message}`, 'system'); // Mostrar algún mensaje de error
+            console.error('Error sending the request:', error);
+            displayMessage(`Error: ${error.message}`, 'system');
         }
     }
 
-    // Función para mostrar mensajes en la interfaz del chat
+    // Function to display different types of messages in the chat interface
     function displayMessage(message, sender) {
         const chatHistory = document.getElementById('chatHistory');
         const messageContainer = document.createElement('div');
@@ -63,12 +59,41 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const avatarDiv = document.createElement('div');
         avatarDiv.classList.add('message-avatar');
-        // Agregar imagen predeterminada dependiendo del remitente
-        avatarDiv.style.backgroundImage = `url('/static/${sender}.jpg')`;
+        avatarDiv.style.backgroundImage = sender === 'user'
+            ? 'url("static/user.jpg")'
+            : 'url("static/system.jpg")';
 
         const messageBubble = document.createElement('div');
         messageBubble.classList.add('message-bubble');
-        messageBubble.textContent = message;
+
+        // Handle code blocks formatted with triple backticks
+        if (message.startsWith('``````')) {
+            const codeContent = message.slice(3, -3); // Remove backticks
+            const codeElement = document.createElement('pre');
+            codeElement.textContent = codeContent;
+            messageBubble.appendChild(codeElement);
+        }
+        // Handle markdown images: ![Alt Text](Image URL)
+        else if (/\!\[([^\]]*)\]\(([^)]+)\)/.test(message)) {
+            const markdownImageRegex = /\!\[([^\]]*)\]\(([^)]+)\)/;
+            const matches = message.match(markdownImageRegex);
+
+            if (matches && matches[2]) {
+                const altText = matches[1];
+                const imageUrl = matches[2];
+                const imageElement = document.createElement('img');
+                imageElement.setAttribute('src', imageUrl);
+                imageElement.setAttribute('alt', altText);
+                imageElement.classList.add('chat-image');
+                messageBubble.appendChild(imageElement);
+            } else {
+                messageBubble.textContent = message;
+            }
+        }
+        // Plain text message
+        else {
+            messageBubble.textContent = message;
+        }
 
         messageContainer.appendChild(avatarDiv);
         messageContainer.appendChild(messageBubble);
@@ -76,70 +101,4 @@ document.addEventListener('DOMContentLoaded', function() {
         chatHistory.appendChild(messageContainer);
         chatHistory.scrollTop = chatHistory.scrollHeight;
     }
-    // Función para mostrar mensajes en el historial de chat
-function displayMessage(message, sender) {
-    const chatHistory = document.getElementById('chatHistory');
-    const messageContainer = document.createElement('div');
-    messageContainer.classList.add('message-container', `${sender}-message`);
-
-    const avatarDiv = document.createElement('div');
-    avatarDiv.classList.add('message-avatar');
-    // Puedes poner las imágenes aquí directamente o mediante CSS
-    avatarDiv.style.backgroundImage = sender === 'user' ? 'url("static/user.jpg")' : 'url("static/system.jpg")';
-
-    const messageBubble = document.createElement('div');
-    messageBubble.classList.add('message-bubble');
-
-    // Revisar si el mensaje contiene código
-    if (message.startsWith('```') && message.endsWith('```')) {
-        // Eliminar los backticks del inicio y del final
-        const codeContent = message.slice(3, -3);
-        const codeElement = document.createElement('pre');
-        codeElement.textContent = codeContent;
-        messageBubble.appendChild(codeElement);
-    } else {
-        messageBubble.textContent = message;
-    }
-
-    messageContainer.appendChild(avatarDiv);
-    messageContainer.appendChild(messageBubble);
-
-    chatHistory.appendChild(messageContainer);
-    chatHistory.scrollTop = chatHistory.scrollHeight;
-}
-function displayMessage(message, sender) {
-    const chatHistory = document.getElementById('chatHistory');
-    const messageContainer = document.createElement('div');
-    messageContainer.classList.add('message-container', `${sender}-message`);
-
-    const avatarDiv = document.createElement('div');
-    avatarDiv.classList.add('message-avatar');
-    // Puedes poner las imágenes aquí directamente o mediante CSS
-    avatarDiv.style.backgroundImage = sender === 'user' ? 'url("static/user.jpg")' : 'url("static/system.jpg")';
-
-    const messageBubble = document.createElement('div');
-    messageBubble.classList.add('message-bubble');
-
-    // Revisar si el mensaje contiene la sintaxis de imagen de Markdown ![Texto Alternativo](URL de la imagen)
-    const markdownImageRegex = /!\[([^\]]+)\]\(([^)]+)\)/;
-    const matches = message.match(markdownImageRegex);
-
-    if (matches && matches[2]) {
-        const altText = matches[1];
-        const imageUrl = matches[2];
-        const imageElement = document.createElement('img');
-        imageElement.setAttribute('src', imageUrl);
-        imageElement.setAttribute('alt', altText);
-        imageElement.classList.add('chat-image');
-        messageBubble.appendChild(imageElement);
-    } else {
-        messageBubble.textContent = message;
-    }
-
-    messageContainer.appendChild(avatarDiv);
-    messageContainer.appendChild(messageBubble);
-
-    chatHistory.appendChild(messageContainer);
-    chatHistory.scrollTop = chatHistory.scrollHeight;
-}
 });

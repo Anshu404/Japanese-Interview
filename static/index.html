@@ -1,30 +1,30 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chat Interface</title>
-    <link rel="stylesheet" href="static\styles.css"> <!-- Asegúrate de que este path sea correcto -->
+    <title>Japanese Teacher Chatbot</title>
+    <link rel="stylesheet" href="static/styles.css"> <!-- Make sure this path is correct -->
 </head>
 <body>
     <div class="chatbot-interface">
         <div class="chatbot-content">
             <div class="chatbot-header">
-                <h1>GustavoGPT Interfaz Beta</h1>
+                <h1>Japanese Teacher – Learn Japanese!</h1>
                 <div class="chatbot-question">
-                    ¿Cómo puedo ayudarte hoy?
+                    How can I help you learn Japanese today?
                 </div>
             </div>
             <div class="chatbot-messages" id="chatHistory">
-                <!-- Mensajes de chat aparecerán aquí -->
+                <!-- Chat messages will appear here -->
             </div>
             <div class="chatbot-input">
-    <input type="text" id="userInput" placeholder="Escribe tu mensaje aquí..." onkeypress="handleKeypress(event)">
-    <button onclick="sendMessage()">Enviar</button>
+                <input type="text" id="userInput" placeholder="Type your message here...">
+                <button onclick="sendMessage()">Send</button>
             </div>
         </div>
     </div>
 
-    <script src="static\scripts.js"></script>
+    <script src="static/scripts.js"></script>
 </body>
 </html>

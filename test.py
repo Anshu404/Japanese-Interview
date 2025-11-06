@@ -1,21 +1,24 @@
 import requests
 
-# Definir los datos para la solicitud
+# Set up the request data for Llama2 running on Ollama
 data = {
     "model": "llama2",
-    "prompt": "Why is the sky blue?",
-    "stream": False  # Cambia a True si deseas una respuesta en streaming
+    # Example: Ask for simple Japanese interview greetings
+    "prompt": "Teach me common Japanese greetings used in interviews, with both Japanese text and romaji.",
+    "stream": False  # Set to True for streaming responses (most use False)
 }
 
-# Realizar la solicitud POST a la URL del endpoint de generación
+# Ollama's default local endpoint
 url = "http://localhost:11434/api/generate"
+
+# Send POST request
 response = requests.post(url, json=data)
 
-# Procesar la respuesta
+# Handle the response
 if response.status_code == 200:
     result = response.json()
-    print("Respuesta:", result["response"])
-    print("Duración total:", result["total_duration"])
-    # Agrega aquí cualquier otra información que desees mostrar
+    print("Response:", result["response"])          # The model's generated reply
+    print("Total duration (ms):", result["total_duration"])
+    # You can add more print/output logic here
 else:
-    print("Error:", response.text)
+    print("Error:", response.status_code, response.text)
